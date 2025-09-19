@@ -1,0 +1,170 @@
+/* 基础 Reset 与盒模型统一 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  color: #e6f7ff;
+  background: #0b0e19;
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* 主题变量（可供练习：新增变量并在组件中应用） */
+:root {
+  --gap: 12px;
+  --gap-lg: 16px;
+  --color-bg-stage: #0e1a2b;
+  --color-panel: rgba(255, 255, 255, 0.06);
+  --color-panel-border: rgba(255, 255, 255, 0.08);
+}
+
+/* 16:9 舞台：最大化适配屏幕并居中（横屏） */
+.screen {
+  position: fixed; /* 固定定位，脱离文档流并覆盖视口；不随页面滚动，便于作为全局居中“背板” */
+  inset: 0; /* 快捷同时设置 top/right/bottom/left 为 0，配合 fixed 让容器充满整个屏幕 */
+  display: grid; /* 启用 Grid 布局，为使用 place-items 实现双轴居中做准备 */
+  place-items: center; /* 在 Grid 中沿两条轴线同时居中子元素（16:9 舞台容器） */
+  background: radial-gradient(1200px 600px at 50% 100%, #101522 0%, #0b0e19 60%, #080a12 100%);
+}
+.screen__stage {
+  aspect-ratio: 16 / 9; /* 固定舞台的宽高比为 16:9，防止内容在不同分辨率下被拉伸或压缩 */
+  width: min(100vw, calc(100vh * 16 / 9)); /* 宽度取“视口宽度”和“按视口高度换算出的 16:9 宽度”中的较小值，保证既不超宽也不超高 */
+  max-height: 100vh; /* 限制最大高度不超过视口高度，避免溢出屏幕产生滚动或裁剪 */
+  background: var(--color-bg-stage);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 24px #0b0e19;
+}
+
+/* Dashboard（BEM Block） */
+.dashboard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--gap-lg);
+}
+
+/* Header（语义：header） */
+.dashboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gap);
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+}
+.dashboard__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.dashboard__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+/* Main（语义：main） */
+.dashboard__main {
+  flex: 1;
+  display: flex;
+  gap: var(--gap);
+  min-height: 0; /* 防止 flex 溢出 */
+}
+
+/* 左右布局：内容 + 侧栏（演示 Flex） */
+.dashboard__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.dashboard__row {
+  display: flex;
+  gap: var(--gap);
+}
+.dashboard__row--stretch {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 卡片区域（演示 BEM 元素） */
+.dashboard__stats {
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+}
+.dashboard__stats > .dashboard__stat {
+  flex: 1;
+}
+
+/* 中部主内容（演示 article/section） */
+.dashboard__canvas {
+  flex: 1;
+  min-height: 0;
+  padding: var(--gap);
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+
+  display: flex;              /* Flex Demo：水平垂直居中 */
+  align-items: center;
+  justify-content: center;
+}
+
+/* 侧栏（语义：aside） */
+.dashboard__aside {
+  width: 320px;
+  flex: 0 0 320px;
+  padding: var(--gap);
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Footer（语义：footer） */
+.dashboard__footer {
+  padding: var(--gap);
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* 练习区（预留操作空间） */
+.dashboard__practice {
+  margin-top: var(--gap);
+  padding: var(--gap);
+  border: 1px dashed var(--color-panel-border);
+  border-radius: 8px;
+  background: rgba(22, 119, 255, 0.08);
+}
+
+/* 响应式微调（可继续练习：新增断点与修饰符） */
+@media (max-width: 1200px) {
+  .dashboard__aside {
+    width: 260px;
+    flex-basis: 260px;
+  }
+}
